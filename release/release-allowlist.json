@@ -1,0 +1,37 @@
+{
+  "release_version": "1.0.0",
+  "archives": {
+    "xiaohongshu-carousel-cn-v1.0.0.zip": {
+      "root": "xiaohongshu-carousel-cn",
+      "source": "xiaohongshu-carousel-cn",
+      "license": "LICENSE"
+    },
+    "prompt-workflows-cn-v1.0.0.zip": {
+      "root": "prompt-workflows-cn",
+      "source": "prompt-workflows-cn",
+      "license": "LICENSE"
+    }
+  },
+  "public_text_roots": [
+    "README.md",
+    "LICENSE",
+    "xiaohongshu-carousel-cn",
+    "prompt-workflows-cn",
+    "docs"
+  ],
+  "required_install_paths": [
+    ".agents/skills/xiaohongshu-carousel-cn/",
+    "~/.codex/skills/xiaohongshu-carousel-cn/",
+    ".claude/skills/xiaohongshu-carousel-cn/",
+    ".codebuddy/skills/xiaohongshu-carousel-cn/"
+  ],
+  "gallery": {
+    "legacy_manifest": "docs/gallery/prompts/manifest.md",
+    "legacy_count": 20,
+    "launch_manifest": "docs/gallery/launch/manifest.json",
+    "launch_count": 7,
+    "launch_schema_version": "xiaohongshu-carousel-launch-manifest/1.0",
+    "readme_launch_webp_count": 5,
+    "readme_launch_webp_max_bytes": 4194304
+  }
+}
