@@ -5,9 +5,9 @@
 ## 覆盖面
 
 - 两个 Skill 的 Skill Creator 校验，以及 YAML frontmatter 只能有 `name` 和 `description`。
-- 18 个预设的完整性，以及每项的风格 × 布局 × 配色三轴。
+- 21 个预设的完整性，以及每项的风格 × 布局 × 配色三轴。
 - Markdown 链接、MIT 许可证、20 张基础图库图片的 3:4 尺寸和清单 SHA-256。
-- 7 张产品主题海报的原始 final、公开 WebP 和缩略图：相对路径、SHA-256、声明尺寸、实际 3:4 尺寸、字节数和 `READY_FOR_HUMAN_REVIEW` 状态；主图库总数固定为 20 + 7 = 27。
+- 7 张产品主题海报与 6 张案例暂存图的原图、正式图、公开 WebP、缩略图和移动端预览：相对路径、SHA-256、声明尺寸、实际尺寸、字节数和状态；公开视觉总数固定为 20 + 7 + 6 = 33。
 - README 的前五张图片必须依次引用首发 manifest 的五张公开 WebP，且合计小于 4 MiB；另外两张在完整 Gallery 展示，不要求 README 直接嵌入 20 张基础图。
 - 四个逐字安装路径：`.agents/skills/xiaohongshu-carousel-cn/`、`~/.codex/skills/xiaohongshu-carousel-cn/`、`.claude/skills/xiaohongshu-carousel-cn/`、`.codebuddy/skills/xiaohongshu-carousel-cn/`。平台没有完整执行证据时，只能表述为“标准格式可安装”。
 - 全公开树和 ZIP 快照的脱敏扫描；ZIP 只包含相应 Skill 目录内的 Markdown 文件，并在同一顶层目录附带一份根 MIT `LICENSE`，不包含私有 raw、绝对路径、运行审计或验证材料。

@@ -1,0 +1,56 @@
+{
+  "schema_version": "xiaohongshu-carousel-case-lab/1.0",
+  "generator": "image-2",
+  "postprocess": "crop-or-resize, compression and format conversion only; no text overlay",
+  "status": "READY_FOR_HUMAN_REVIEW",
+  "assets": [
+    {
+      "id": "01-youth-cover",
+      "original": {"path": "docs/gallery/case-lab/originals/01-youth-cover.png", "sha256": "01e6dc018ddeeac4344218967eaabfeb19103bf6095d05ff3287b72123c2e812", "width": 1086, "height": 1448, "bytes": 1650909},
+      "final": {"path": "docs/gallery/case-lab/finals/01-youth-cover.png", "sha256": "5317b18a4586e5542448a90c508929457a511e58482a7898bce2ad3d67271ad7", "width": 1080, "height": 1440, "bytes": 1608034},
+      "public_webp": {"path": "docs/gallery/case-lab/01-youth-cover.webp", "sha256": "a622a5666a9c7086143d3851e4a0f293e0aabb439e18e87ebebe3f66b16a048b", "width": 1080, "height": 1440, "bytes": 111788},
+      "thumbnail": {"path": "docs/gallery/case-lab/thumbs/01-youth-cover.jpg", "sha256": "5cd7abd46f33d08fce8649ed3410137b809fdce026bb5ed45288caf756ab3193", "width": 270, "height": 360, "bytes": 29930},
+      "preview": {"path": "docs/gallery/case-lab/previews/01-youth-cover.png", "sha256": "93b8c07f6d3251570e31f045c01aa0ace97a739e8d84069dd01f823285d4f567", "width": 390, "height": 520, "bytes": 243677}
+    },
+    {
+      "id": "02-youth-worksheet",
+      "original": {"path": "docs/gallery/case-lab/originals/02-youth-worksheet.png", "sha256": "979591819fb32af8192b8970f26b4c171b971c8c5748155e3b123e27af379c5e", "width": 1086, "height": 1448, "bytes": 1543134},
+      "final": {"path": "docs/gallery/case-lab/finals/02-youth-worksheet.png", "sha256": "327a72bf651da0a642a9aec23631e1e021e6095e7d47c51b23380e22beae5444", "width": 1080, "height": 1440, "bytes": 1512660},
+      "public_webp": {"path": "docs/gallery/case-lab/02-youth-worksheet.webp", "sha256": "b28a1e385a2da5774e610ecb6c66241ee8abba63889d557b51381ffd794bc54e", "width": 1080, "height": 1440, "bytes": 114726},
+      "thumbnail": {"path": "docs/gallery/case-lab/thumbs/02-youth-worksheet.jpg", "sha256": "dbc48d6bdd43d2533be49f1700c11a949be7e851e4bafd1675052d3165d8e71e", "width": 270, "height": 360, "bytes": 35117},
+      "preview": {"path": "docs/gallery/case-lab/previews/02-youth-worksheet.png", "sha256": "161fda32327f1fefb3093dfe5fad6607d5f31055f6672dacdb6704d4767bd63f", "width": 390, "height": 520, "bytes": 239368}
+    },
+    {
+      "id": "03-editorial-cover",
+      "original": {"path": "docs/gallery/case-lab/originals/03-editorial-cover.png", "sha256": "05d160a20170e09248f11e696678b1e9eab62536f71b67626530052314f92dd7", "width": 1086, "height": 1448, "bytes": 1439624},
+      "final": {"path": "docs/gallery/case-lab/finals/03-editorial-cover.png", "sha256": "2afd32bcc7e34883ceabe64ea8a1bcbad1d5888bc644beaf14525fe759e5528b", "width": 1080, "height": 1440, "bytes": 1424887},
+      "public_webp": {"path": "docs/gallery/case-lab/03-editorial-cover.webp", "sha256": "53ecaddcf9790f8c54897b76f1a0351cf4d32408f047d345e58491ea8ff26ff9", "width": 1080, "height": 1440, "bytes": 116828},
+      "thumbnail": {"path": "docs/gallery/case-lab/thumbs/03-editorial-cover.jpg", "sha256": "7be499bf042739140dcaf59fefc09b49aa2bcf326a1d766c370b9cb1a4f675a6", "width": 270, "height": 360, "bytes": 34320},
+      "preview": {"path": "docs/gallery/case-lab/previews/03-editorial-cover.png", "sha256": "9990ee2c7265fc874ceca9c487ee2c5d186b2e9af39d1b2a0efd97b39033716f", "width": 390, "height": 520, "bytes": 239576}
+    },
+    {
+      "id": "04-editorial-workflow",
+      "original": {"path": "docs/gallery/case-lab/originals/04-editorial-workflow.png", "sha256": "1eb7bade679245582e2b2dac05137f056380ae5d863525f6af748ba02266e5d4", "width": 1086, "height": 1448, "bytes": 1302832},
+      "final": {"path": "docs/gallery/case-lab/finals/04-editorial-workflow.png", "sha256": "1ec957ad8e2c0c83f4f5476ae31fe6744488ab952dd25e8ab8cf6443dd841199", "width": 1080, "height": 1440, "bytes": 1291925},
+      "public_webp": {"path": "docs/gallery/case-lab/04-editorial-workflow.webp", "sha256": "697126e889a1144436ee977ca7cce599918503251c21a2348ca24959ad94cf7a", "width": 1080, "height": 1440, "bytes": 90166},
+      "thumbnail": {"path": "docs/gallery/case-lab/thumbs/04-editorial-workflow.jpg", "sha256": "d4ac4b360a7ef003baca89c0842715751374ac417f5b3ee15c9d07391d83df7e", "width": 270, "height": 360, "bytes": 31823},
+      "preview": {"path": "docs/gallery/case-lab/previews/04-editorial-workflow.png", "sha256": "05be9fbcdea9020f1c689426bdcfb4f286b85de2332437e01545c9c16456351b", "width": 390, "height": 520, "bytes": 217588}
+    },
+    {
+      "id": "05-data-cover",
+      "original": {"path": "docs/gallery/case-lab/originals/05-data-cover.png", "sha256": "1f80502f30e99ebb61c48589b89591b8f4aec05a6f636946e8e0afbb85d2f487", "width": 1086, "height": 1448, "bytes": 1545283},
+      "final": {"path": "docs/gallery/case-lab/finals/05-data-cover.png", "sha256": "447cf2128e7ac4d705cf1bfc24c5f0f57149247f10f20075d9353da0d867d797", "width": 1080, "height": 1440, "bytes": 1517514},
+      "public_webp": {"path": "docs/gallery/case-lab/05-data-cover.webp", "sha256": "d1ba40ba652ea0c27c37eee52ef8be04fb7820b080d13b84c9efd90018fd81b8", "width": 1080, "height": 1440, "bytes": 110530},
+      "thumbnail": {"path": "docs/gallery/case-lab/thumbs/05-data-cover.jpg", "sha256": "de4b47cdf07672aaedbd42d8124aedbbe3395f0fbbcde09fba5d87bed6b688d6", "width": 270, "height": 360, "bytes": 31796},
+      "preview": {"path": "docs/gallery/case-lab/previews/05-data-cover.png", "sha256": "695ac833d87c4219abe3b54efc7998bcea0946512f120e9c9bda9cf17fff9d9b", "width": 390, "height": 520, "bytes": 243748}
+    },
+    {
+      "id": "06-data-decision-card",
+      "original": {"path": "docs/gallery/case-lab/originals/06-data-decision-card.png", "sha256": "22e6ad603a9384c374bf7881431dc096539bf831e298990eca777fa901fa9f83", "width": 1024, "height": 1536, "bytes": 1705853},
+      "final": {"path": "docs/gallery/case-lab/finals/06-data-decision-card.png", "sha256": "b862e7108006a2f6718e021cd36500feb37161be67147ce0b4ea796152dc62d0", "width": 1080, "height": 1440, "bytes": 1417729},
+      "public_webp": {"path": "docs/gallery/case-lab/06-data-decision-card.webp", "sha256": "a219e84ae260bcfc28a74ba8c079c7b299545f95dc57dfa995bf4aabf359f673", "width": 1080, "height": 1440, "bytes": 112452},
+      "thumbnail": {"path": "docs/gallery/case-lab/thumbs/06-data-decision-card.jpg", "sha256": "1ffec4fc50c144cbdb69bd8899a89940abd5716e8390e0ec79422231d7b22426", "width": 270, "height": 360, "bytes": 33601},
+      "preview": {"path": "docs/gallery/case-lab/previews/06-data-decision-card.png", "sha256": "2fc7be29ffef28c0418ec338421aca4f54e696d17df83b70e44578b9aec2ffb5", "width": 390, "height": 520, "bytes": 248731}
+    }
+  ]
+}

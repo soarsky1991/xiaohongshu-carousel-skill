@@ -123,6 +123,11 @@ def validate_frontmatter(root: Path, check: Validation) -> None:
             "yaml-name-matches-directory",
             skill_dir,
         )
+    readme_text = (root / "README.md").read_text(encoding="utf-8")
+    skill_text = (root / "xiaohongshu-carousel-cn/SKILL.md").read_text(encoding="utf-8")
+    check.check(readme_text.startswith("# 小红书图文助手\n"), "public-display-name-readme")
+    check.check("\n# 小红书图文助手\n" in skill_text, "public-display-name-skill")
+    check.check("技术标识：`xiaohongshu-carousel-cn`" in readme_text, "public-technical-name-disclosure")
 
 
 def validate_skill_creator(root: Path, check: Validation) -> None:
@@ -200,9 +205,9 @@ def validate_preset_router(root: Path, check: Validation) -> None:
     styles = style_vocabulary(root)
     layouts = table_vocabulary(root / "xiaohongshu-carousel-cn/references/layout-library.md", "布局")
     palettes = table_vocabulary(root / "xiaohongshu-carousel-cn/references/palette-library.md", "配色")
-    check.check(len(styles) == 12, "style-vocabulary-count", f"found={len(styles)}")
+    check.check(len(styles) == 15, "style-vocabulary-count", f"found={len(styles)}")
     check.check(len(layouts) == 8, "layout-vocabulary-count", f"found={len(layouts)}")
-    check.check(len(palettes) == 5, "palette-vocabulary-count", f"found={len(palettes)}")
+    check.check(len(palettes) == 8, "palette-vocabulary-count", f"found={len(palettes)}")
     rows: list[list[str]] = []
     for line in lines[header_index + 2 :]:
         if not line.startswith("|"):
@@ -210,7 +215,7 @@ def validate_preset_router(root: Path, check: Validation) -> None:
         cells = [item.strip() for item in line.strip().strip("|").split("|")]
         if cells and re.match(r"\d{2}\s", cells[0]):
             rows.append(cells)
-    check.check(len(rows) == 18, "preset-count", f"found={len(rows)}")
+    check.check(len(rows) == 21, "preset-count", f"found={len(rows)}")
     for index, cells in enumerate(rows, start=1):
         axes = cells[4] if len(cells) > 4 else ""
         parts = [part.strip() for part in axes.split("×")]
@@ -320,6 +325,59 @@ def validate_launch_artifact(root: Path, asset_id: str, variant: str, artifact: 
     return str(declared_path)
 
 
+def case_lab_entry_shape_issues(entry: object) -> list[str]:
+    if not isinstance(entry, dict):
+        return ["entry-not-object"]
+    issues: list[str] = []
+    if not isinstance(entry.get("id"), str) or not entry["id"]:
+        issues.append("id")
+    for variant in ("original", "final", "public_webp", "thumbnail", "preview"):
+        artifact = entry.get(variant)
+        if not isinstance(artifact, dict):
+            issues.append(variant)
+            continue
+        for key in ("path", "sha256", "width", "height", "bytes"):
+            if key not in artifact:
+                issues.append(f"{variant}.{key}")
+    return issues
+
+
+def validate_case_lab_artifact(
+    root: Path,
+    asset_id: str,
+    variant: str,
+    artifact: dict,
+    check: Validation,
+) -> str | None:
+    label = f"{asset_id}:{variant}"
+    declared_path = artifact.get("path")
+    file_path = safe_relative_file(root, declared_path)
+    check.check(file_path is not None, "case-lab-artifact-path", label)
+    if file_path is None:
+        return None
+    if variant == "public_webp":
+        check.check(file_path.suffix.lower() == ".webp", "case-lab-public-webp-extension", label)
+    expected_hash = artifact.get("sha256")
+    check.check(
+        isinstance(expected_hash, str) and re.fullmatch(r"[a-f0-9]{64}", expected_hash or "") is not None,
+        "case-lab-artifact-sha-shape",
+        label,
+    )
+    check.check(expected_hash == sha256(file_path), "case-lab-artifact-sha256", label)
+    dimensions = image_dimensions(file_path)
+    expected_dimensions = (artifact.get("width"), artifact.get("height"))
+    check.check(dimensions is not None, "case-lab-artifact-readable", label)
+    if variant != "original":
+        check.check(
+            dimensions is not None and dimensions[0] * 4 == dimensions[1] * 3,
+            "case-lab-artifact-3-by-4",
+            label,
+        )
+    check.check(dimensions == expected_dimensions, "case-lab-artifact-declared-dimensions", label)
+    check.check(file_path.stat().st_size == artifact.get("bytes"), "case-lab-artifact-declared-bytes", label)
+    return str(declared_path)
+
+
 def validate_images(root: Path, contract: dict, check: Validation) -> None:
     gallery = contract["gallery"]
     expected_hashes = manifest_hashes(root, gallery["legacy_manifest"])
@@ -360,21 +418,76 @@ def validate_images(root: Path, contract: dict, check: Validation) -> None:
     check.check(len(set(launch_finals)) == gallery["launch_count"], "launch-final-paths-unique")
     check.check(len(set(launch_webps)) == gallery["launch_count"], "launch-webp-paths-unique")
     check.check(len(set(launch_thumbnails)) == gallery["launch_count"], "launch-thumbnail-paths-unique")
-    expected_primary_count = gallery["legacy_count"] + gallery["launch_count"]
+
+    case_lab_path = root / gallery["case_lab_manifest"]
     check.check(
-        len(expected_hashes) + len(launch_finals) == expected_primary_count,
+        case_lab_path.is_file() and not case_lab_path.is_symlink(),
+        "case-lab-manifest-present",
+        gallery["case_lab_manifest"],
+    )
+    if not case_lab_path.is_file() or case_lab_path.is_symlink():
+        return
+    try:
+        case_lab_manifest = json.loads(case_lab_path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as error:
+        check.check(False, "case-lab-manifest-json", str(error))
+        return
+    check.check(
+        case_lab_manifest.get("schema_version") == gallery["case_lab_schema_version"],
+        "case-lab-manifest-schema",
+    )
+    check.check(case_lab_manifest.get("generator") == "image-2", "case-lab-generator")
+    check.check(
+        case_lab_manifest.get("status") == "READY_FOR_HUMAN_REVIEW",
+        "case-lab-status",
+    )
+    case_assets = case_lab_manifest.get("assets")
+    check.check(
+        isinstance(case_assets, list) and len(case_assets) == gallery["case_lab_count"],
+        "case-lab-manifest-count",
+        f"found={len(case_assets) if isinstance(case_assets, list) else 'non-list'}",
+    )
+    if not isinstance(case_assets, list) or len(case_assets) != gallery["case_lab_count"]:
+        return
+    case_finals: list[str] = []
+    case_webps: list[str] = []
+    case_thumbnails: list[str] = []
+    case_previews: list[str] = []
+    for entry in case_assets:
+        issues = case_lab_entry_shape_issues(entry)
+        asset_id = entry.get("id", "<missing>") if isinstance(entry, dict) else "<non-object>"
+        check.check(not issues, "case-lab-entry-shape", f"{asset_id}: {', '.join(issues)}")
+        if issues:
+            continue
+        validate_case_lab_artifact(root, asset_id, "original", entry["original"], check)
+        case_finals.append(validate_case_lab_artifact(root, asset_id, "final", entry["final"], check) or "")
+        case_webps.append(validate_case_lab_artifact(root, asset_id, "public_webp", entry["public_webp"], check) or "")
+        case_thumbnails.append(validate_case_lab_artifact(root, asset_id, "thumbnail", entry["thumbnail"], check) or "")
+        case_previews.append(validate_case_lab_artifact(root, asset_id, "preview", entry["preview"], check) or "")
+    check.check(len(set(case_finals)) == gallery["case_lab_count"], "case-lab-final-paths-unique")
+    check.check(len(set(case_webps)) == gallery["case_lab_count"], "case-lab-webp-paths-unique")
+    check.check(len(set(case_thumbnails)) == gallery["case_lab_count"], "case-lab-thumbnail-paths-unique")
+    check.check(len(set(case_previews)) == gallery["case_lab_count"], "case-lab-preview-paths-unique")
+
+    expected_primary_count = gallery["legacy_count"] + gallery["launch_count"] + gallery["case_lab_count"]
+    check.check(
+        len(expected_hashes) + len(launch_finals) + len(case_finals) == expected_primary_count,
         "gallery-primary-count",
-        f"found={len(expected_hashes) + len(launch_finals)} expected={expected_primary_count}",
+        f"found={len(expected_hashes) + len(launch_finals) + len(case_finals)} expected={expected_primary_count}",
     )
 
     readme = root / "README.md"
     image_targets = [target.split("#", 1)[0].strip("<>") for target in IMAGE_LINK.findall(readme.read_text(encoding="utf-8"))]
-    launch_readme_targets = launch_webps[: gallery["readme_launch_webp_count"]]
-    check.check(image_targets[: gallery["readme_launch_webp_count"]] == launch_readme_targets, "readme-featured-launch-webp")
-    first_five = [safe_relative_file(root, target) for target in launch_readme_targets]
-    first_five_size = sum(path.stat().st_size for path in first_five if path is not None)
-    check.check(len(first_five) == gallery["readme_launch_webp_count"] and all(first_five), "readme-featured-launch-webp-present")
-    check.check(first_five_size < gallery["readme_launch_webp_max_bytes"], "readme-featured-launch-under-4mb", f"bytes={first_five_size}")
+    featured_targets = gallery["readme_featured_images"]
+    check.check(image_targets[: len(featured_targets)] == featured_targets, "readme-featured-images")
+    featured_files = [safe_relative_file(root, target) for target in featured_targets]
+    featured_size = sum(path.stat().st_size for path in featured_files if path is not None)
+    check.check(len(featured_files) == len(featured_targets) and all(featured_files), "readme-featured-images-present")
+    check.check(
+        featured_size < gallery["readme_featured_max_bytes"],
+        "readme-featured-under-4mb",
+        f"bytes={featured_size}",
+    )
 
 
 def validate_case_labels(root: Path, check: Validation) -> None:
@@ -390,6 +503,34 @@ def validate_case_labels(root: Path, check: Validation) -> None:
     retired = ("knowledge-tutorial.md", "personal-experience.md", "workplace-tool.md", "public-run-placeholder.md")
     for filename in retired:
         check.check(not (root / "docs/cases" / filename).exists(), "retired-fictional-case-absent", filename)
+
+    case_lab_markers = {
+        "docs/gallery/case-lab/README.md": (
+            "内页必须交付已经填写的教学对象",
+            "对象：小红书图文创作者",
+            "15 种风格、8 种布局、8 套配色、21 个预设",
+            "决定：新增三套高密度视觉",
+        ),
+        "docs/gallery/case-lab/prompts/02-youth-worksheet.md": (
+            "对象：小红书图文创作者",
+            "动作：先定义可保存对象",
+            "完成：七页图文创作包",
+        ),
+        "docs/gallery/case-lab/prompts/04-editorial-workflow.md": (
+            "输入：15 风格 · 8 布局 · 8 配色",
+            "判断：按读者任务选 21 预设",
+            "规格 → 方法 → 案例 → README → 验证 → 交接",
+        ),
+        "docs/gallery/case-lab/prompts/06-data-decision-card.md": (
+            "决定：新增三套高密度视觉",
+            "依据：现有首发偏黄纸与低密度",
+            "下一步：案例暂存 → 移动端 QA → 再升级",
+        ),
+    }
+    for relative, markers in case_lab_markers.items():
+        body = (root / relative).read_text(encoding="utf-8")
+        for marker in markers:
+            check.check(marker in body, "case-lab-filled-term", f"{relative}: {marker}")
 
 
 def unverified_platform_claim_lines(text: str) -> list[str]:
@@ -615,6 +756,10 @@ def negative_tests(check: Validation) -> None:
     check.check(
         bool(launch_entry_shape_issues({"id": "missing-artifacts", "final": {}})),
         "negative-launch-manifest-shape-detected",
+    )
+    check.check(
+        bool(case_lab_entry_shape_issues({"id": "missing-artifacts", "final": {}})),
+        "negative-case-lab-manifest-shape-detected",
     )
     check.check(
         bool(

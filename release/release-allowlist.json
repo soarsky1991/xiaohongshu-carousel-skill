@@ -31,7 +31,16 @@
     "launch_manifest": "docs/gallery/launch/manifest.json",
     "launch_count": 7,
     "launch_schema_version": "xiaohongshu-carousel-launch-manifest/1.0",
-    "readme_launch_webp_count": 5,
-    "readme_launch_webp_max_bytes": 4194304
+    "case_lab_manifest": "docs/gallery/case-lab/manifest.json",
+    "case_lab_count": 6,
+    "case_lab_schema_version": "xiaohongshu-carousel-case-lab/1.0",
+    "readme_featured_images": [
+      "docs/gallery/case-lab/03-editorial-cover.webp",
+      "docs/gallery/case-lab/04-editorial-workflow.webp",
+      "docs/gallery/case-lab/01-youth-cover.webp",
+      "docs/gallery/case-lab/02-youth-worksheet.webp",
+      "docs/gallery/case-lab/06-data-decision-card.webp"
+    ],
+    "readme_featured_max_bytes": 4194304
   }
 }
