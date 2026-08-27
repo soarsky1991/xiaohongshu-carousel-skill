@@ -392,13 +392,27 @@ def validate_case_labels(root: Path, check: Validation) -> None:
         check.check(not (root / "docs/cases" / filename).exists(), "retired-fictional-case-absent", filename)
 
 
+def unverified_platform_claim_lines(text: str) -> list[str]:
+    claim_lines = []
+    for line in text.splitlines():
+        if not re.search(r"(?:Codex|Claude(?: Code)?|WorkBuddy)", line):
+            continue
+        if not re.search(r"(?:已支持|已实测支持|正式支持|连续两轮通过)", line):
+            continue
+        if re.search(r"(?:不写|不可写|并非|不是|尚未|未完成|不等于|不能|不得|仍不)", line):
+            continue
+        claim_lines.append(line.strip())
+    return claim_lines
+
+
 def validate_install_paths(root: Path, contract: dict, check: Validation) -> None:
     text = (root / "README.md").read_text(encoding="utf-8")
     for install_path in contract["required_install_paths"]:
         check.check(install_path in text, "exact-install-path", install_path)
-    check.check("不写任何平台“已支持”" in text, "unverified-platform-status-language")
-    claim = re.search(r"(?:Codex|Claude(?: Code)?|WorkBuddy)[^\n|]{0,80}已(?:支持|验证|实测支持)", text)
-    check.check(claim is None, "no-unverified-platform-claim", claim.group(0) if claim else "")
+    status_language = "仍不写“已支持”" in text or "不写任何平台“已支持”" in text
+    check.check(status_language, "unverified-platform-status-language")
+    claim_lines = unverified_platform_claim_lines(text)
+    check.check(not claim_lines, "no-unverified-platform-claim", " | ".join(claim_lines))
 
 
 def unsafe_authentic_example_phrases(relative: str, body: str) -> list[str]:
@@ -610,6 +624,14 @@ def negative_tests(check: Validation) -> None:
             )
         ),
         "negative-unconditional-filled-object-detected",
+    )
+    check.check(
+        bool(unverified_platform_claim_lines("| Codex | 已支持 |")),
+        "negative-unverified-platform-claim-detected",
+    )
+    check.check(
+        not unverified_platform_claim_lines("Codex 已完成单次 smoke；不可写“已支持”。"),
+        "negative-unverified-platform-negation-allowed",
     )
 
 

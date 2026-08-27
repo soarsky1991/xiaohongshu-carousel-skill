@@ -195,7 +195,10 @@ def check_cases_and_install(errors: list[str]) -> None:
         "~/.claude/skills/xiaohongshu-carousel-cn/",
         "<项目根>/.codebuddy/skills/xiaohongshu-carousel-cn/",
         "WorkBuddy / CodeBuddy CLI（项目级）",
-        "本分支尚未在新基线上完成完整跨平台复测",
+        "Codex 已实际发现本 Skill",
+        "仍不写“已支持”",
+        "Claude Code 的 T01/T05/T11 在读取 Skill 前因本机 OAuth 失效终止",
+        "WorkBuddy 尚未完成新基线正式验证",
     )
     for marker in required:
         if marker not in readme:
