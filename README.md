@@ -1,8 +1,8 @@
-# xiaohongshu-carousel-cn
+# 小红书图文助手
 
-![小红书图文不该从画风开始](docs/gallery/launch/01.webp)
+![提示词库不是句子堆](docs/gallery/case-lab/03-editorial-cover.webp)
 
-`xiaohongshu-carousel-cn` 不是图片生成器，而是一套中文图文创作工作流：先定义读者要保存、填写或判断的对象，再组织连续故事、视觉 brief、原创提示词与人工上传清单。它帮助创作者把真实经验和方法写得更具体、更有启发，也更容易被读者带走。
+小红书图文助手（技术标识：`xiaohongshu-carousel-cn`）不是图片生成器，而是一套中文图文创作工作流：先定义读者要保存、填写或判断的对象，再组织连续故事、视觉 brief、原创提示词与人工上传清单。它帮助创作者把真实经验和方法写得更具体、更有启发，也更容易被读者带走。
 
 适合希望把“小红书图文”从几张装饰卡，变成读者可带走的工作表、检查单、决策规则或学习路线的创作者与产品团队。
 
@@ -82,15 +82,15 @@
 
 没有获准公开的真实填写材料时，可保存对象默认是空白可复用的表、清单、量规、路线或决策规则；人物、现实情境、填写内容和结果不会被凭空补入。
 
-完整交付结构见 [输出模板](xiaohongshu-carousel-cn/references/output-template.md)，主题路由见 [18 个预设](xiaohongshu-carousel-cn/references/preset-router.md)。
+完整交付结构见 [输出模板](xiaohongshu-carousel-cn/references/output-template.md)，主题路由见 [21 个预设](xiaohongshu-carousel-cn/references/preset-router.md)。
 
 ## 能力
 
 | 能力 | 交付内容 | 约束 |
 | --- | --- | --- |
-| 选题路由 | 18 个预设，给主选、备选与不适用条件 | 风格、布局、配色必须来自固定词表；先服从事实与版权边界。 |
+| 选题路由 | 21 个预设，给主选、备选与不适用条件 | 风格、布局、配色必须来自固定词表；先服从事实与版权边界。 |
 | 连续叙事 | 默认 7 页，支持合理的 3–10 页调整 | 每页有一个教学对象，不添加空泛装饰页。 |
-| 三轴视觉 | 12 种风格 × 8 种布局 × 5 套配色 | 三层独立选择；机械校验检查所有 18 个预设。 |
+| 三轴视觉 | 15 种风格 × 8 种布局 × 8 套配色 | 三层独立选择；机械校验检查所有 21 个预设。 |
 | 创作包 | 标题、正文、故事板、visual brief、正负提示词、质检、人工清单 | 图片不承担长文本、精确数据或真实证据。 |
 | 安全门禁 | 事实、版权、隐私、承诺、平台图文质量 | 未闭环时只能 `BLOCKED_DO_NOT_PUBLISH`。 |
 
@@ -102,7 +102,7 @@
 
 | 产物案例 | 说明 | 记录 |
 | --- | --- | --- |
-| 小红书图文 Skill | 18 个预设与三轴视觉系统如何组成创作规格。 | [查看](docs/cases/real-productization.md) |
+| 小红书图文助手 | 21 个预设与三轴视觉系统如何组成创作规格。 | [查看](docs/cases/real-productization.md) |
 | 提示词工作台 | 24 张原创提示词卡与 12 条工作流如何成为可复用工件。 | [查看](docs/cases/prompt-workflows-productization.md) |
 | 图库 QA | 基础视觉与产品海报如何留下可检查的生成和审查记录。 | [查看](docs/cases/gallery-qa-productization.md) |
 
@@ -110,19 +110,21 @@
 
 ## Gallery
 
-图库包含 20 张风格与布局预览，以及 7 张产品主题海报，共 27 张原创生成视觉。它们展示审美方向、教学关系与本仓库已经存在的产品结构，不冒充产品界面、客户材料或平台结果。查看 [完整 Gallery](docs/gallery/README.md)、[首发系列与四角色审查](docs/gallery/launch/README.md)、[既有生成记录](docs/gallery/prompts/manifest.md) 和 [资产审查](docs/gallery/asset-audit.md)。
+图库目前有 33 张原创生成视觉：27 张已经进入 v1 基线（20 张风格与布局预览、7 张产品主题海报），另有 6 张多视觉、高密度案例进入[案例暂存区](docs/gallery/case-lab/README.md)。暂存区通过审查不等于自动替换主 Gallery；只有中文、内容对象、移动端可读性和提示词记录持续稳定时才升级。
 
-首发系列中的前 5 张用于 README 产品叙事；全部画内中文由 image-2 原生生成，没有本地叠字或修字：
+### 案例暂存区：不再只有黄皮纸
 
-| 02 可保存对象 | 03 三轴路由 |
+三套新路线分别使用青春阳光编辑部、活力数字杂志和数据工具图谱。内页不交空板，而是填入本仓库真实存在的词条、产品结构与改版决定。
+
+| 活力数字杂志：真实工作流 | 青春阳光：行动题封面 |
 | --- | --- |
-| ![不是漂亮卡片，是可保存对象](docs/gallery/launch/02.webp) | ![风格、布局、配色三条轴独立选择](docs/gallery/launch/03.webp) |
+| ![真实 Skill 产品化工作流](docs/gallery/case-lab/04-editorial-workflow.webp) | ![把模糊问题写成行动题](docs/gallery/case-lab/01-youth-cover.webp) |
 
-| 04 行动题 | 05 提示词工作流 |
+| 青春阳光：已填写行动题 | 数据工具图谱：本项目决策卡 |
 | --- | --- |
-| ![把模糊问题写成行动题](docs/gallery/launch/04.webp) | ![24 张提示词卡连成 12 条工作流](docs/gallery/launch/05.webp) |
+| ![让图文可保存的已填写行动题](docs/gallery/case-lab/02-youth-worksheet.webp) | ![本项目的一张决策卡](docs/gallery/case-lab/06-data-decision-card.webp) |
 
-第 6 张讲复用闭环，第 7 张给出创作清单；在 [完整首发系列](docs/gallery/launch/README.md) 中查看。
+查看 [案例暂存区六图](docs/gallery/case-lab/README.md)、[Canva 可编辑复刻规格](docs/gallery/case-lab/canva-layout-spec.md)、[逐页提示词](docs/gallery/case-lab/prompts/README.md) 与[六图审查](docs/gallery/case-lab/audit.md)。原来的 27 张基线视觉仍保留在[完整 Gallery](docs/gallery/README.md)、[首发系列](docs/gallery/launch/README.md)、[生成记录](docs/gallery/prompts/manifest.md)和[资产审查](docs/gallery/asset-audit.md)中。
 
 ## 原创方法
 
@@ -130,7 +132,7 @@
 
 ## 测试与安全
 
-- 当前验证状态：本分支尚未在新基线上完成完整跨平台复测，因此不写任何平台“已支持”。历史测试记录仅用于说明已观察到的情况，不能替代新基线验证。
+- 当前验证状态：2026-08-27 的隔离 smoke 中，Codex 已实际发现本 Skill，并用 T01 生成完整中文七页创作包；这是单次兼容性 smoke，不是双委员会连续两轮结论，因此仍不写“已支持”。Claude Code 的 T01/T05/T11 在读取 Skill 前因本机 OAuth 失效终止；WorkBuddy 尚未完成新基线正式验证。
 - [压力测试与冻结状态](docs/testing/stress-test.md) 区分静态检查、单轮账本与正式兼容性结论；本轮不以静态检查或安装说明冒充正式验证。
 - [双委员会协议](docs/testing/double-committee-protocol.md) 规定隔离、夹具、断言、评分、基线锁和连续通过门槛。
 - `tests/check_product_surface.py` 只做公开表面静态检查：YAML 前言、链接、词表、脱敏、案例声明与安装说明；最多运行三轮，不调用模型、不做外部写入，也不构成平台验证。
@@ -139,7 +141,7 @@
 ## 路线图
 
 1. 在新冻结基线上完成受控的跨平台兼容性复测，并只将有可追溯证据的结论写入公开状态。
-2. **已完成：** 视觉线程已按 visual brief 生成并完成 7 张产品主题海报的四角色审查；[首发 Gallery](docs/gallery/launch/README.md)、[逐张审查](docs/gallery/launch/audit.md) 与 [生成记录](docs/gallery/launch/manifest.json) 保留其状态与哈希。后续只在有新的、单独审查通过的系列时扩展图库。
+2. **进行中：** 7 张首发海报继续作为 v1 基线；6 张多视觉、高密度案例已经进入[案例暂存区](docs/gallery/case-lab/README.md)，通过持续复核后再决定是否提升为正式 Gallery。
 3. 只有有公开聚合材料的真实运行，才补充相应的产品状态。
 4. 达到协议规定的连续通过门槛后，再由用户单独决定是否进行任何外部发布动作。
 

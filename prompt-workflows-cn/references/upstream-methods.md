@@ -4,7 +4,7 @@
 
 | 来源 / 当前状态 | 许可证 | 可迁移抽象 | 本项目的原创实现 | 明确排除项 |
 | --- | --- | --- | --- | --- |
-| [JimLiu/baoyu-skills](https://github.com/JimLiu/baoyu-skills)（`main@6b7a2e417500`） | MIT | 将内容任务拆为可选择的视觉维度与信息密度，并先让使用者选择任务对象。 | 12 风格、8 布局、5 配色的独立词表；18 项路由只以读者任务、证据与边界选择。 | 上游 Skill 正文、命令、预设名、样例、图片、参数、发布与凭据路线。 |
+| [JimLiu/baoyu-skills](https://github.com/JimLiu/baoyu-skills)（`main@6b7a2e417500`） | MIT | 将内容任务拆为可选择的视觉维度与信息密度，并先让使用者选择任务对象。 | 本项目重新设计为 15 风格、8 布局、8 配色的独立词表；21 项路由只以读者任务、内容对象与边界选择。 | 上游 Skill 正文、命令、预设名、样例、图片、参数、发布与凭据路线。 |
 | [openai/skills](https://github.com/openai/skills)（`main@49f948faa925`；README 标明已弃用） | 根仓库未声明；该仓库说明单个 Skill 可能各有 LICENSE.txt。 | 把简短入口与按需读取的参考资料分层，避免把全部细节塞进单一指令。 | 两个 Skill 只用 `SKILL.md` 与 `references/`；入口只负责路由、约束和引用。 | 任一上游 Skill 文本、插件配置、安装器实现、样例资源与个别许可证未核验内容。 |
 | [openai/plugins](https://github.com/openai/plugins)（`main@11c74d6ba24d`） | 根仓库未声明。 | Skill 可作为更大插件的可选表面，行为契约应与分发外壳分离。 | 保持本项目为纯 Markdown 规格层；不要求插件、MCP、应用或外部工具。 | manifest、插件样例、市场配置、任何工具连接与平台专属行为。 |
 | [anthropics/skills](https://github.com/anthropics/skills)（`main@0a64e398ec6b`） | 根仓库未声明；README 说明部分样例资源为 Apache-2.0、部分仅 source-available。 | 每个 Skill 自包含，元数据描述适用任务；在采用前先确认每个单元许可证。 | 以 `name`、`description` 与独立 Markdown 引用构成平台中立的最小包。 | 各 Skill 的正文、文档处理实现、插件命令和许可证不明确的内容。 |

@@ -59,6 +59,10 @@ def check_frontmatter(errors: list[str]) -> None:
         keys = [line.split(":", 1)[0] for line in match.group(1).splitlines() if line.strip()]
         if keys != ["name", "description"]:
             fail(errors, f"{path.relative_to(ROOT)}: frontmatter keys must be name, description; got {keys}")
+    if not text(ROOT / "README.md").startswith("# 小红书图文助手\n"):
+        fail(errors, "README.md: public display name must be 小红书图文助手")
+    if "\n# 小红书图文助手\n" not in text(ROOT / "xiaohongshu-carousel-cn/SKILL.md"):
+        fail(errors, "xiaohongshu-carousel-cn/SKILL.md: public H1 must be 小红书图文助手")
 
 
 def check_links(errors: list[str]) -> None:
@@ -86,8 +90,14 @@ def check_vocab(errors: list[str]) -> None:
         if match.group(1).strip() not in {"配色", "---"}
     }
     rows = [line for line in text(PRESET_FILE).splitlines() if re.match(r"^\|\s*\d{2}\s+", line)]
-    if len(rows) != 18:
-        fail(errors, f"preset-router: expected 18 preset rows, got {len(rows)}")
+    if len(styles) != 15:
+        fail(errors, f"visual-style-library: expected 15 styles, got {len(styles)}")
+    if len(layouts) != 8:
+        fail(errors, f"layout-library: expected 8 layouts, got {len(layouts)}")
+    if len(palettes) != 8:
+        fail(errors, f"palette-library: expected 8 palettes, got {len(palettes)}")
+    if len(rows) != 21:
+        fail(errors, f"preset-router: expected 21 preset rows, got {len(rows)}")
     for row in rows:
         cells = [cell.strip() for cell in row.strip("|").split("|")]
         label = cells[0]
@@ -97,11 +107,11 @@ def check_vocab(errors: list[str]) -> None:
             fail(errors, f"preset-router: malformed axis tuple for {label}")
             continue
         if style not in styles:
-            fail(errors, f"preset-router: {label} style {style!r} is not in the 12-style vocabulary")
+            fail(errors, f"preset-router: {label} style {style!r} is not in the 15-style vocabulary")
         if layout not in layouts:
             fail(errors, f"preset-router: {label} layout {layout!r} is not in the 8-layout vocabulary")
         if palette not in palettes:
-            fail(errors, f"preset-router: {label} palette {palette!r} is not in the 5-palette vocabulary")
+            fail(errors, f"preset-router: {label} palette {palette!r} is not in the 8-palette vocabulary")
 
 
 def numbered_sections(path: Path) -> dict[str, str]:
@@ -185,6 +195,12 @@ def check_cases_and_install(errors: list[str]) -> None:
     readme = text(ROOT / "README.md")
     required = (
         "## 真实仓库产物",
+        "# 小红书图文助手",
+        "技术标识：`xiaohongshu-carousel-cn`",
+        "15 种风格 × 8 种布局 × 8 套配色",
+        "21 个预设",
+        "docs/gallery/case-lab/README.md",
+        "内页不交空板",
         "这里没有虚构的客户、经验或职场故事。",
         "docs/cases/real-productization.md",
         "docs/cases/prompt-workflows-productization.md",
@@ -195,7 +211,10 @@ def check_cases_and_install(errors: list[str]) -> None:
         "~/.claude/skills/xiaohongshu-carousel-cn/",
         "<项目根>/.codebuddy/skills/xiaohongshu-carousel-cn/",
         "WorkBuddy / CodeBuddy CLI（项目级）",
-        "本分支尚未在新基线上完成完整跨平台复测",
+        "Codex 已实际发现本 Skill",
+        "仍不写“已支持”",
+        "Claude Code 的 T01/T05/T11 在读取 Skill 前因本机 OAuth 失效终止",
+        "WorkBuddy 尚未完成新基线正式验证",
     )
     for marker in required:
         if marker not in readme:
@@ -204,6 +223,31 @@ def check_cases_and_install(errors: list[str]) -> None:
     for marker in forbidden:
         if marker in readme:
             fail(errors, f"README.md: forbidden reader-facing marker: {marker}")
+
+    filled_case_terms = {
+        ROOT / "docs/gallery/case-lab/README.md": (
+            "内页必须交付已经填写的教学对象",
+            "对象：小红书图文创作者",
+            "决定：新增三套高密度视觉",
+        ),
+        ROOT / "docs/gallery/case-lab/prompts/02-youth-worksheet.md": (
+            "对象：小红书图文创作者",
+            "完成：七页图文创作包",
+        ),
+        ROOT / "docs/gallery/case-lab/prompts/04-editorial-workflow.md": (
+            "输入：15 风格 · 8 布局 · 8 配色",
+            "判断：按读者任务选 21 预设",
+        ),
+        ROOT / "docs/gallery/case-lab/prompts/06-data-decision-card.md": (
+            "决定：新增三套高密度视觉",
+            "依据：现有首发偏黄纸与低密度",
+        ),
+    }
+    for path, markers in filled_case_terms.items():
+        body = text(path)
+        for marker in markers:
+            if marker not in body:
+                fail(errors, f"{path.relative_to(ROOT)}: missing filled real term: {marker}")
 
 
 def check_authentic_examples(errors: list[str]) -> None:
